@@ -9,7 +9,9 @@ import jakarta.servlet.http.HttpServletResponse;
 
 public class MyCustomHandler {
 
-    public void func(HttpServletRequest request, HttpServletResponse response) throws IOException {
+    public void func(HttpServletRequest request, HttpServletResponse response) throws IOException, MyOwnException {
+        if (request.getParameter("token") == null)
+                throw new MyOwnException("Please pass a token!");
         response.getWriter().write("Handled by custom guys!");
     }
 }
